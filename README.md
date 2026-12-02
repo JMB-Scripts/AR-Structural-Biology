@@ -16,6 +16,7 @@ Your feedback is essential to help me improve and continue this project.
 - **Augmented Reality**: Allows users to view 3D models in AR if their device supports it.
 - **Dynamic Model Loading**: QR codes link to specific models, which are dynamically loaded based on the URL parameters.
 - **Python script to generate free QR code**: You can easily generate the different QR code to link URL to specific models.
+   go there https://github.com/JMB-Scripts/Qrcode-easy
 - **Pymol, Chimera and Blender** are use to genrate 3D models.
 - Even Faster you can use **Mol'*'** (https://molstar.org/viewer/) that can directly export your model in usdz and glb format, ready to be uploaded on your server.
 - You can also have look to **MolAR** (https://mtzgroup.github.io/molar/).
@@ -143,6 +144,18 @@ https://github.com/user-attachments/assets/bfa177a1-5bc0-483a-8956-927bb8eb15a4
 
 https://github.com/user-attachments/assets/8d391bb7-de8d-4201-99d2-7d9b1601902c
 
+## For PyMol Users you can run in pymol the script export_ar.py
+
+      1. In PyMol run export_pymol.py
+      
+      2. Prepare your scene 
+      
+      3. Then type 
+            export_ar nameofthefile
+      
+      4. It creates then Two folders one for Android with glb file one for Ios with a usdzfile.
+      
+      5. See the section below "Load models on github"
 
 
 ## Generating 3D Models for AR Viewer
