@@ -146,14 +146,20 @@ https://github.com/user-attachments/assets/8d391bb7-de8d-4201-99d2-7d9b1601902c
 
 ## For PyMol Users you can run in pymol the script export_ar.py
 
-      1. In PyMol run export_pymol.py
+      1. In PyMol 
+      
+      bash''
+         run export_pymol.py
+      ''
       
       2. Prepare your scene 
       
       3. Then type 
-            export_ar nameofthefile
       
-      4. It creates then Two folders one for Android with glb file one for Ios with a usdzfile.
+      bash''
+            export_ar nameofthefile
+      ''
+      4. It creates then 2 folders one for Android with glb file one for Ios with a usdz file.
       
       5. See the section below "Load models on github"
 
