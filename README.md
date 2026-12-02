@@ -224,7 +224,7 @@ Generate QR codes that link to your hosted `models.json` with the appropriate mo
 
   2. **Then in a terminal type:**
 
-     `python Qr-code.py`
+     `python Qrcode-easy.py`
 
   4. **Share the PNG** on your website, in your scientific poster, or presentation etc...
 
@@ -233,3 +233,6 @@ Generate QR codes that link to your hosted `models.json` with the appropriate mo
 ## Thx
 - To @Allister_crow for its walkthrough on the use of AR for structural biology.
 - To chatgpt because HTML is not my friend.
+
+## Licence
+Do whatever you want with the scripts and keep in mind that it has been code by a stupid biochemist (for that matter me).
