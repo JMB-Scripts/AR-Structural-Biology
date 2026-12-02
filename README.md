@@ -150,15 +150,16 @@ https://github.com/user-attachments/assets/8d391bb7-de8d-4201-99d2-7d9b1601902c
 
       1. In PyMol 
       
-      ```bash 
+      ```
       run export_pymol.py
+     
      ```
       
       2. Prepare your scene 
       
       3. Then type 
       
-      ```bash
+      ```
             export_ar nameofthefile
       ```
       4. It creates then 2 folders one for Android with glb file one for Ios with a usdz file.
