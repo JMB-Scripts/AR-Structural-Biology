@@ -9,6 +9,20 @@ If you take nice AR picture please share !!
 If you found this project useful, used it, or needed to customize it, please let me know! 
 Your feedback is essential to help me improve and continue this project.
 
+## Update – December 2026 (Android fix)
+
+AR stopped working on Android: the 3D model did not load and AR closed right away.
+
+What changed:
+- Fixed a viewer setting that stopped the 3D model from loading on Android.
+- The viewer library now uses a fixed version (4.1.0), so new releases cannot break the app.
+- Models now load from this GitHub Pages site (folders `Android/` and `IOS/`).
+- On Android, AR now opens in Chrome (WebXR) instead of Google Scene Viewer, because recent versions of the Google app close Scene Viewer as soon as it opens.
+- In AR on Android, models now show at their real size, the same as on iOS.
+- Add `&debug=1` to the URL to show diagnostic information on the phone.
+
+Android requirements: Chrome and a phone that supports ARCore ("Google Play Services for AR").
+iOS is unchanged.
 
 ## Features
 
