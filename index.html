@@ -1,10 +1,23 @@
 <!DOCTYPE html>
+<!--
+  Mise à jour du 03/12/2026 – correctif Android (bouton AR absent sur Samsung)
+  - Suppression de skybox-image="neutral" : valeur invalide qui empêchait
+    le chargement du modèle .glb sur Android.
+  - model-viewer figé en v4.1.0 (jsDelivr) au lieu de la dernière version (unpkg).
+  - Modèles chargés en chemin relatif (Android/, IOS/) depuis GitHub Pages
+    au lieu de github.com/.../raw/.
+  - Ajout d'un bouton de secours « Open in AR » (Scene Viewer) sur Android.
+  - Ajout d'un mode diagnostic : ajouter &debug=1 à l'URL.
+-->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>QR Code AR Viewer</title>
-    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+    <!-- Pinned version: an unpinned URL silently pulls every new release -->
+    <script type="module"
+            src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js"
+            onerror="window.mvLoadFailed = true"></script>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -13,85 +26,132 @@
             padding: 0;
         }
         model-viewer {
+            display: block;
             width: 100%;
             height: 500px;
             margin: 20px 0;
+        }
+        #fallback-ar {
+            display: none;
+            margin: 10px auto;
+            padding: 12px 20px;
+            background: #1a73e8;
+            color: #fff;
+            border-radius: 24px;
+            text-decoration: none;
+            font-size: 16px;
+            width: fit-content;
+        }
+        #debug {
+            display: none;
+            text-align: left;
+            font: 12px monospace;
+            background: #f3f3f3;
+            margin: 10px;
+            padding: 8px;
+            white-space: pre-wrap;
+            word-break: break-all;
         }
     </style>
 </head>
 <body>
     <h1>QR Code AR Viewer</h1>
     <div id="instruction">Click on the cube at the bottom right of the screen to download the model.</div>
-    <model-viewer id="ar-model-viewer" 
-                  src="" 
-                  ios-src="" 
-                  alt="A 3D model" 
-                  auto-rotate 
-                  camera-controls 
+    <!-- Shown on Android only if model-viewer cannot offer AR itself -->
+    <a id="fallback-ar" href="#">Open in AR</a>
+    <model-viewer id="ar-model-viewer"
+                  alt="A 3D model"
+                  auto-rotate
+                  camera-controls
                   ar
+                  ar-modes="scene-viewer quick-look webxr"
                   camera-orbit="45deg 55deg 2.5m"
                   exposure="1.5"
-                  environment-image="neutral" 
-                  skybox-image="neutral" 
-                  exposure="1.5"
-                  ar-modes="scene-viewer quick-look webxr"
-                  scale="0.1 0.1 0.1"
-                  on-error="handleModelError">
+                  environment-image="neutral"
+                  scale="0.1 0.1 0.1">
     </model-viewer>
+    <!-- Add &debug=1 to the URL to see diagnostics on the phone -->
+    <div id="debug"></div>
     <script>
-        async function fetchModelsConfig() {
-            try {
-                const response = await fetch('models.json');
-                if (!response.ok) {
-                    throw new Error('Failed to fetch models configuration');
-                }
-                return await response.json();
-            } catch (error) {
-                console.error('Error fetching models configuration:', error);
-                return null;
+        const params = new URLSearchParams(window.location.search);
+        const modelId = params.get('model');
+        const DEBUG = params.has('debug');
+        const debugBox = document.getElementById('debug');
+        const modelViewer = document.getElementById('ar-model-viewer');
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        const isAndroid = /android/i.test(navigator.userAgent);
+
+        function log(msg) {
+            console.log(msg);
+            if (DEBUG) {
+                debugBox.style.display = 'block';
+                debugBox.textContent += msg + '\n';
             }
         }
 
-        function handleModelError(event) {
-            console.error('Model Viewer Error:', event);
-            alert('There was an error loading the AR model. Please try again.');
+        modelViewer.addEventListener('error', (e) => log('model-viewer error: ' + JSON.stringify(e.detail)));
+        modelViewer.addEventListener('load', () => log('model loaded'));
+        modelViewer.addEventListener('ar-status', (e) => log('ar-status: ' + e.detail.status));
+
+        // Absolute URL of a file stored next to index.html (same GitHub Pages site:
+        // no redirect, no CORS, no raw.githubusercontent rate limit)
+        const fileUrl = (path) => new URL(path, window.location.href).href;
+
+        function sceneViewerIntent(glbUrl) {
+            const back = new URL(window.location.href);
+            back.hash = '';
+            return 'intent://arvr.google.com/scene-viewer/1.2?mode=ar_preferred&disable_occlusion=true&file=' +
+                encodeURIComponent(glbUrl) +
+                '#Intent;scheme=https;package=com.google.android.googlequicksearchbox;' +
+                'action=android.intent.action.VIEW;S.browser_fallback_url=' +
+                encodeURIComponent(back.href) + ';end;';
         }
 
-        async function setModelSource(modelId) {
+        async function setModelSource() {
+            log('UA: ' + navigator.userAgent);
+            log('model id: ' + modelId);
+            let models;
             try {
-                const models = await fetchModelsConfig();
-                if (!models) return;
-
-                const modelViewer = document.getElementById('ar-model-viewer');
-                const userAgent = navigator.userAgent || navigator.vendor || window.opera;
-
-                const baseIOSUrl = 'https://github.com/JMB-Scripts/AR-Structural-Biology/raw/main/IOS/';
-                const baseAndroidUrl = 'https://github.com/JMB-Scripts/AR-Structural-Biology/raw/main/Android/';
-
-                if (!models[modelId]) {
-                    console.error('Invalid model ID:', modelId);
-                    return;
-                }
-
-                if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
-                    modelViewer.setAttribute('src', '');
-                    modelViewer.setAttribute('ios-src', baseIOSUrl + models[modelId].ios);
-                } else {
-                    modelViewer.setAttribute('src', baseAndroidUrl + models[modelId].android);
-                    modelViewer.setAttribute('ios-src', '');
-                }
-
-                console.log('Model ID:', modelId);
-                console.log('User Agent:', userAgent);
-                console.log('Model URL:', modelViewer.getAttribute('src') || modelViewer.getAttribute('ios-src'));
+                const response = await fetch('models.json', { cache: 'no-cache' });
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                models = await response.json();
             } catch (error) {
-                console.error('Error setting model source:', error);
+                log('models.json error: ' + error);
+                return;
+            }
+            const entry = models[modelId];
+            if (!entry) {
+                log('Unknown model id: ' + modelId);
+                return;
+            }
+
+            const glb = fileUrl('Android/' + entry.android);
+            const usdz = fileUrl('IOS/' + entry.ios);
+
+            if (isIOS) {
+                modelViewer.setAttribute('ios-src', usdz);
+            } else {
+                modelViewer.setAttribute('src', glb);
+            }
+            log('src: ' + (modelViewer.getAttribute('src') || modelViewer.getAttribute('ios-src')));
+
+            // Safety net for Android: if model-viewer is not working (library not
+            // loaded, AR not offered), show a direct link to Google Scene Viewer.
+            if (isAndroid) {
+                const fallback = document.getElementById('fallback-ar');
+                fallback.href = sceneViewerIntent(glb);
+                setTimeout(() => {
+                    const defined = !!customElements.get('model-viewer');
+                    const canAR = defined && modelViewer.canActivateAR;
+                    log('model-viewer defined: ' + defined + ' / script failed: ' + !!window.mvLoadFailed);
+                    log('canActivateAR: ' + canAR);
+                    if (!canAR) fallback.style.display = 'block';
+                }, 4000);
             }
         }
 
-        const urlParams = new URLSearchParams(window.location.search);
-        const modelId = urlParams.get('model');
-        setModelSource(modelId);
+        setModelSource();
     </script>
 </body>
 </html>
