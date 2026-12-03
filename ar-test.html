@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scene Viewer test</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 16px; }
+  h2 { font-size: 18px; margin-top: 24px; }
+  a { display: block; margin: 8px 0; padding: 12px; border-radius: 8px;
+      background: #1a73e8; color: #fff; text-decoration: none; }
+  a.d3 { background: #5f6368; }
+  #ua { font: 11px monospace; color: #555; word-break: break-all; }
+</style>
+</head>
+<body>
+<h1>Scene Viewer test</h1>
+<p>Blue = AR mode, grey = 3D mode only (no camera, no ARCore needed).</p>
+<div id="links"></div>
+<p id="ua"></p>
+<script>
+  const tests = [
+    ['Google sample (Astronaut)', 'https://modelviewer.dev/shared-assets/models/Astronaut.glb'],
+    ['GLY 0.4 MB', 'Android/GLY.PDB.glb'],
+    ['hemo 1.7 MB', 'Android/hemo.glb'],
+    ['3CGT 3.1 MB', 'Android/3CGT.glb'],
+    ['A-S-3CPA 16 MB', 'Android/A-S-3CPA.glb'],
+  ];
+  const back = location.href.split('#')[0];
+  const intent = (file, mode) =>
+    'intent://arvr.google.com/scene-viewer/1.2?mode=' + mode +
+    '&file=' + encodeURIComponent(new URL(file, location.href).href) +
+    '#Intent;scheme=https;package=com.google.android.googlequicksearchbox;' +
+    'action=android.intent.action.VIEW;S.browser_fallback_url=' +
+    encodeURIComponent(back) + ';end;';
+  const box = document.getElementById('links');
+  for (const [name, file] of tests) {
+    box.insertAdjacentHTML('beforeend',
+      `<h2>${name}</h2>
+       <a href="${intent(file, 'ar_preferred')}">${name} – AR</a>
+       <a class="d3" href="${intent(file, '3d_only')}">${name} – 3D only</a>`);
+  }
+  document.getElementById('ua').textContent = navigator.userAgent;
+</script>
+</body>
+</html>
