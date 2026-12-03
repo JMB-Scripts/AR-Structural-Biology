@@ -162,6 +162,8 @@ https://github.com/user-attachments/assets/8d391bb7-de8d-4201-99d2-7d9b1601902c
 
 ## For PyMol Users you can run in PyMol the script export_ar.py
 
+**/!\ You need Blender install on your system /!\**
+
       1. In PyMol 
       
 ```bash
