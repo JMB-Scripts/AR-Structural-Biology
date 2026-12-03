@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <!--
-  Mise à jour du 03/12/2026 – correctif Android (bouton AR absent sur Samsung)
+  Mise à jour du 03/12/2026 – correctif Android
   - Suppression de skybox-image="neutral" : valeur invalide qui empêchait
     le chargement du modèle .glb sur Android.
   - model-viewer figé en v4.1.0 (jsDelivr) au lieu de la dernière version (unpkg).
-  - Modèles chargés en chemin relatif (Android/, IOS/) depuis GitHub Pages
-    au lieu de github.com/.../raw/.
-  - Ajout d'un bouton de secours « Open in AR » (Scene Viewer) sur Android.
-  - Ajout d'un mode diagnostic : ajouter &debug=1 à l'URL.
+  - Modèles chargés en chemin relatif (Android/, IOS/) depuis GitHub Pages.
+  - AR Android : WebXR (dans Chrome) en priorité, car Scene Viewer
+    (application Google 17.68+) se ferme dès l'ouverture depuis fin 2026.
+  - Bouton de secours « Open in AR » si model-viewer ne se charge pas.
+  - Mode diagnostic : ajouter &debug=1 à l'URL.
 -->
 <html lang="en">
 <head>
@@ -64,7 +65,7 @@
                   auto-rotate
                   camera-controls
                   ar
-                  ar-modes="scene-viewer quick-look webxr"
+                  ar-modes="webxr scene-viewer quick-look"
                   camera-orbit="45deg 55deg 2.5m"
                   exposure="1.5"
                   environment-image="neutral"
@@ -144,9 +145,10 @@
                 setTimeout(() => {
                     const defined = !!customElements.get('model-viewer');
                     const canAR = defined && modelViewer.canActivateAR;
+                    // Fallback only if model-viewer itself is unavailable
                     log('model-viewer defined: ' + defined + ' / script failed: ' + !!window.mvLoadFailed);
                     log('canActivateAR: ' + canAR);
-                    if (!canAR) fallback.style.display = 'block';
+                    if (!defined) fallback.style.display = 'block';
                 }, 4000);
             }
         }
