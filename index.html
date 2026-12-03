@@ -7,6 +7,7 @@
   - Modèles chargés en chemin relatif (Android/, IOS/) depuis GitHub Pages.
   - AR Android : WebXR (dans Chrome) en priorité, car Scene Viewer
     (application Google 17.68+) se ferme dès l'ouverture depuis fin 2026.
+  - Taille réelle du modèle en AR WebXR (scale 0.1 réservé à l'aperçu).
   - Bouton de secours « Open in AR » si model-viewer ne se charge pas.
   - Mode diagnostic : ajouter &debug=1 à l'URL.
 -->
@@ -93,7 +94,18 @@
 
         modelViewer.addEventListener('error', (e) => log('model-viewer error: ' + JSON.stringify(e.detail)));
         modelViewer.addEventListener('load', () => log('model loaded'));
-        modelViewer.addEventListener('ar-status', (e) => log('ar-status: ' + e.detail.status));
+        // scale="0.1 0.1 0.1" is only for the in-page preview. Scene Viewer and
+        // Quick Look ignore it, so in WebXR AR we use the model's real size too,
+        // to get the same size as on iOS.
+        const PAGE_SCALE = modelViewer.getAttribute('scale');
+        modelViewer.addEventListener('ar-status', (e) => {
+            log('ar-status: ' + e.detail.status);
+            if (e.detail.status === 'session-started') {
+                modelViewer.setAttribute('scale', '1 1 1');
+            } else if (e.detail.status === 'not-presenting' || e.detail.status === 'failed') {
+                modelViewer.setAttribute('scale', PAGE_SCALE);
+            }
+        });
 
         // Absolute URL of a file stored next to index.html (same GitHub Pages site:
         // no redirect, no CORS, no raw.githubusercontent rate limit)
