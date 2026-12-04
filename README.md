@@ -218,6 +218,13 @@ By following this pipeline, you can produce high-quality, optimized 3D models th
 
 ### Load models on github
    
+   ### Fork the repository
+        Activate the web page 
+        go to setting -> Pages 
+           Under Branch click on main 
+                 then save 
+                 wait a minute and the web site will activate 
+           
    ### 1- Add on github your 3D models in the IOS directory (.usdz) and in the Android directory (.glb)
    
    ### 2- Edit the file: `models.json` 
