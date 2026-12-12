@@ -1,269 +1,262 @@
 # AR Structural Biology Viewer
 
-This project provides a **free** web-based AR viewer for 3D models for teaching structural biology, optimized for both iOS and Android devices. Students can scan QR codes to view different biological structures in augmented reality or 3D without any specific app.
+**View molecular structures in augmented reality (AR) with a phone or tablet. No app to install, it's free, and it works on iOS and Android.**
 
-Contributions are welcome! Please open an issue or submit a pull request if you have any improvements or suggestions.
+Students scan a QR code, tap a button, and a protein, a DNA double helix or an amino acid appears on their desk. You can turn around it, zoom in, and look at it from every angle.
 
-If you take nice AR picture please share !!
+<img src="Divers/DNA.jpg" alt="DNA double helix displayed in AR on a desk" width="220">
 
-If you found this project useful, used it, or needed to customize it, please let me know! 
-Your feedback is essential to help me improve and continue this project.
+### Try it now
 
-## Update – December 2026 (Android fix)
+Scan this QR code with your phone's camera:
 
-AR stopped working on Android: the 3D model did not load and AR closed right away.
+<img src="QR-Code/DNA.png" alt="QR code: DNA" width="150">
 
-What changed:
-- Fixed a viewer setting that stopped the 3D model from loading on Android.
-- The viewer library now uses a fixed version (4.1.0), so new releases cannot break the app.
-- Models now load from this GitHub Pages site (folders `Android/` and `IOS/`).
-- On Android, AR now opens in Chrome (WebXR) instead of Google Scene Viewer, because recent versions of the Google app close Scene Viewer as soon as it opens.
-- In AR on Android, models now show at their real size, the same as on iOS.
-- Add `&debug=1` to the URL to show diagnostic information on the phone.
+…or open this link on your phone: [DNA in AR](https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model3)
 
-Android requirements: Chrome and a phone that supports ARCore ("Google Play Services for AR").
-iOS is unchanged.
+---
 
-## Features
+## Contents
 
-- **Cross-Platform Support**: Automatically detects the user's device (iOS or Android) and loads the appropriate 3D model format (USDZ for iOS, GLB for Android).
-- **Augmented Reality**: Allows users to view 3D models in AR if their device supports it.
-- **Dynamic Model Loading**: QR codes link to specific models, which are dynamically loaded based on the URL parameters.
-- **Python script to generate free QR code**: You can easily generate the different QR code to link URL to specific models.
-   go there https://github.com/JMB-Scripts/Qrcode-easy
-- **Pymol, Chimera and Blender** are use to genrate 3D models.
-- Even Faster you can use **Mol'*'** (https://molstar.org/viewer/) that can directly export your model in usdz and glb format, ready to be uploaded on your server.
-- You can also have look to **MolAR** (https://mtzgroup.github.io/molar/).
+1. [For students: view a model](#1-for-students-view-a-model)
+2. [For teachers: use the example models](#2-for-teachers-use-the-example-models)
+3. [Create your own models](#3-create-your-own-models)
+4. [Host your own models](#4-host-your-own-models)
+5. [Requirements and troubleshooting](#5-requirements-and-troubleshooting)
+6. [Changelog](#changelog) · [Credits](#credits) · [License](#license)
 
-## Usage
+---
 
-### Viewing Models
-1. **Use a link with smartphone or tablet etc...**
-      For example you can have access to the 20 amino acids (model15 to model34)
-      by with the following link:
+## 1. For students: view a model
 
-      https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=modelXX
-     
-     just change the model number XX for the coresponding aa:
+1. **Scan the QR code** (or open the link) with your phone or tablet.
+2. **Tap the cube icon** at the bottom right of the screen.
 
-### Some Examples
+   <img src="Divers/ar-icon.png" alt="AR cube icon" width="60">
 
- ALA:
- https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model15 
+3. **Point your camera at a flat surface** (table, floor) and move the phone slowly. The model appears in the room around you.
 
-ARG:
- https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model16 
+<img src="Divers/DNA.jpg" alt="Model in AR" width="150">
 
-ASN:
- https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model17 
+**No AR on your device?** You can still view the model in 3D: tap **Object** (iOS) or **3D** (Android), then rotate it with your finger.
 
-ASP:
- https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model18 
+<img src="Divers/1lmb.png" alt="3D view without AR" width="150">
 
-CYS:
- https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model19 
+---
 
-GLN:
- https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model20 
+## 2. For teachers: use the example models
 
-GLU:
- https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model21 
+Every model has its own link with the form:
 
-GLY:
- https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model22 
+```
+https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=modelXX
+```
 
-HIS:
- https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model23 
+The page detects the device automatically and loads the right file (USDZ on iOS, GLB on Android).
 
-ILE:
- https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model24 
+### Structures
 
-LEU:
- https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model25 
+| Structure | Link | QR code |
+|---|---|---|
+| Alpha helix | [model1](https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model1) | <img src="QR-Code/a-helix.png" alt="QR alpha helix" width="100"> |
+| Beta sheet | [model2](https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model2) | <img src="QR-Code/beta-sheet.png" alt="QR beta sheet" width="100"> |
+| DNA | [model3](https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model3) | <img src="QR-Code/DNA.png" alt="QR DNA" width="100"> |
+| mCherry | [model4](https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model4) | <img src="QR-Code/mcherry.png" alt="QR mCherry" width="100"> |
+| β-galactosidase | [model5](https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model5) | <img src="QR-Code/B-gal.png" alt="QR beta-galactosidase" width="100"> |
+| Haemoglobin | [model6](https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model6) | <img src="QR-Code/hemo.png" alt="QR haemoglobin" width="100"> |
 
-LYS:
- https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model26 
+### The 20 amino acids
 
-MET:
- https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model27 
+| Amino acid | Link | Amino acid | Link |
+|---|---|---|---|
+| Ala (A) | [model15](https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model15) | Leu (L) | [model25](https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model25) |
+| Arg (R) | [model16](https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model16) | Lys (K) | [model26](https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model26) |
+| Asn (N) | [model17](https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model17) | Met (M) | [model27](https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model27) |
+| Asp (D) | [model18](https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model18) | Phe (F) | [model28](https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model28) |
+| Cys (C) | [model19](https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model19) | Pro (P) | [model29](https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model29) |
+| Gln (Q) | [model20](https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model20) | Ser (S) | [model30](https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model30) |
+| Glu (E) | [model21](https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model21) | Thr (T) | [model31](https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model31) |
+| Gly (G) | [model22](https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model22) | Trp (W) | [model32](https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model32) |
+| His (H) | [model23](https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model23) | Tyr (Y) | [model33](https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model33) |
+| Ile (I) | [model24](https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model24) | Val (V) | [model34](https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model34) |
 
-PHE:
- https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model28 
+**Classroom tip:** print the QR codes on a handout, a poster or a slide. Students scan them during the lesson, with no account or installation needed.
 
-PRO:
- https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model29 
+### See it in action
 
-SER:
- https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model30 
-
-THR:
- https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model31 
-
-TRP:
- https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model32 
-
-TYR:
- https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model33 
-
-VAL:
- https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model34 
-
-  
-## QR Codes
-
-2. **Use a a QR Code**
-You can also use a QR code scanner on your mobile device to scan the QR code associated with the desired model (for presentation, poster etc ...).
-   (for ipad make sure that safari is in mobile version)
-
-Here are some QR codes for some models:
-
-### Alpha Helix
-<img src="QR-Code/a-helix.png" alt="Alpha Helix" width="150" height="150">
-
-### Beta Sheet
-<img src="QR-Code/beta-sheet.png" alt="Beta Sheet" width="150" height="150">
-
-### DNA
-<img src="QR-Code/DNA.png" alt="DNA" width="150" height="150">
-
-### mCherry
-<img src="QR-Code/mcherry.png" alt="mCherry" width="150" height="150">
-
-### Haemoglobin
-<img src="QR-Code/hemo.png" alt="Haemoglobin" width="150" height="150">
-
-**Open the Link**: The link will direct you to the web viewer, which will automatically detect your device and load the appropriate model depending of iOS or Android.
-
-**Click on the cube at the bottom right**
-<img src="Divers/ar-icon.png" alt="Cube" width="100" height="100">
-
-**See the magic, your model in your world**
-<img src="Divers/DNA.jpg" alt="AR-DNA" width="150" height="250">
-
-**Display just the 3D model without AR**
-
-  You have the possibility to just display the model in 3D by clicking on 'object' (for iOS), 3D (for Android)
-
-<img src="Divers/1lmb.png" alt="AR-DNA" width="150" height="250">
-
-3. **Just have Fun**
-   
-  Today's fluorescent assay is glowing in a vibrant …
-  
-… **mcherry**!
-
+**mCherry**: today's fluorescent assay is glowing in a vibrant… mCherry!
 
 https://github.com/user-attachments/assets/bfa177a1-5bc0-483a-8956-927bb8eb15a4
 
-4. **another way to learn**
-
+**Another way to learn:**
 
 https://github.com/user-attachments/assets/8d391bb7-de8d-4201-99d2-7d9b1601902c
 
-## For PyMol Users you can run in PyMol the script export_ar.py
+---
 
-**/!\ You need Blender install on your system /!\**
+## 3. Create your own models
 
-      1. In PyMol 
-      
-```bash
-      run export_pymol.py
+The viewer needs **two files per model**:
+
+| Platform | Format | Folder |
+|---|---|---|
+| iOS | `.usdz` | `IOS/` |
+| Android | `.glb` | `Android/` |
+
+Pick the method that suits you, from the easiest to the most flexible.
+
+### Method A: Mol\* (easiest, no installation)
+
+1. Open the [Mol\* viewer](https://molstar.org/viewer/) and load your structure (a PDB code or a file).
+2. Set the representation and colors you want.
+3. Export the scene as **GLB** and as **USDZ**.
+
+Done: you can go straight to [section 4](#4-host-your-own-models).
+
+### Method B: PyMOL + `export_ar.py` (one command)
+
+> ⚠️ Requires **Blender**. Check the `BLENDER_BIN` path at the top of `export_ar.py`. The default is the macOS path `/Applications/Blender.app/Contents/MacOS/Blender`.
+
+1. Prepare your scene in PyMOL (representation, colors, orientation).
+2. Load the script:
+   ```
+   run export_ar.py
+   ```
+3. Export:
+   ```
+   export_ar my_model
+   ```
+   Optional settings:
+   ```
+   export_ar my_model, center_sel=resn GTY, scale_m=0.20
+   ```
+   - `center_sel`: the selection used to center the model (default: `all`)
+   - `scale_m`: the largest dimension of the model in AR, in meters (default: `0.20` = 20 cm)
+4. The script creates `Android/my_model.glb` and `IOS/my_model.usdz`.
+
+Note: labels and transparency are switched off automatically, because AR viewers don't display them well.
+
+### Method C: manual pipeline (PyMOL / Chimera → MeshLab → Blender)
+
+Useful for large structures or when you want full control over the model.
+
+1. **Export from PyMOL or Chimera** in **VRML 2** format (`.wrl`).
+2. **(Optional) Clean up in MeshLab**, for large models or to fix colors:
+   - *Keep the colors* (thanks to @Allister_crow):
+     `Filters › Color Creation and Processing › Transfer Color: Vertex to Face`, then
+     `Filters › Color Creation and Processing › Transfer Color: Face to Vertex`.
+   - *Reduce the file size*: use the decimation and cleaning filters to lower the number of polygons.
+   - Save as `.obj` (or `.wrl`).
+3. **Convert in Blender**:
+   - Enable the **Web3D X3D/VRML2** add-on (`Edit › Preferences › Add-ons`; in Blender 4.2 and later, install it from `Get Extensions` first).
+   - Import the file, then check the scale and the orientation.
+   - Export as **GLB** (`File › Export › glTF 2.0`) and as **USDZ** (`File › Export › Universal Scene Description`, with a `.usdz` extension).
+
+---
+
+## 4. Host your own models
+
+The site is hosted for free on GitHub Pages. To publish your own models:
+
+### Step 1: Fork and activate the site
+
+1. Click **Fork** at the top of this page.
+2. In your fork, go to **Settings › Pages**, then under **Source** choose **GitHub Actions** (the deployment workflow is already included).
+3. After a minute or two your site is online at:
+   ```
+   https://<your-username>.github.io/AR-Structural-Biology/
+   ```
+
+> ⚠️ All the links and QR codes for **your** models must use **your** address, not `jmb-scripts.github.io`.
+
+### Step 2: Add your files
+
+Upload your `.usdz` files to `IOS/` and your `.glb` files to `Android/`.
+
+### Step 3: Declare the model in `models.json`
+
+Add a line with a new model number:
+
+```json
+{
+    "model1": { "ios": "a-helix.usdz", "android": "a-helix.glb" },
+    "model2": { "ios": "beta-sheet.usdz", "android": "beta-sheet.glb" },
+    "model49": { "ios": "my_model.usdz", "android": "my_model.glb" }
+}
 ```
-      
-      2. Prepare your scene 
-      
-      3. Then type in PyMol
-      
-```bash
-      export_ar nameofthefile
+
+Your model is now available at:
 ```
-      4. It creates then 2 folders one for Android with glb file one for Ios with a usdz file.
-      
-      5. See the section below "Load models on github"
+https://<your-username>.github.io/AR-Structural-Biology/index.html?model=model49
+```
 
+### Step 4: Generate the QR code
 
-## Generating 3D Models for AR Viewer
+Use the script in the `QR-Code/` folder (requires `pip install qrcode[pil]`):
 
-To create and optimize 3D models for the AR viewer, follow this pipeline using PyMOL, Chimera, Blender, and MeshLab:
+1. Open `QR-Code/Qr-code-v2.py` and replace `base_url` with your own address.
+2. Run:
+   ```
+   python Qr-code-v2.py 49 my_model.png
+   ```
+   (the first argument is the model number, the second is the image name).
 
-1. **Create Your Model in PyMOL or Chimera:**
-   - Design your 3D molecular structure or other models using PyMOL or Chimera.
-   - Export the model in the VRML 2 format.
-   - if you use **Mol'*'** (https://molstar.org/viewer/) you can direclty export the model in usdz or glb.
+You can also use the standalone tool [Qrcode-easy](https://github.com/JMB-Scripts/Qrcode-easy).
 
-2. **Import and Process in Blender:**
-   - **Importing the Model:**
-     - Open Blender and /!\ enable the `Web3D X3D/VRML2` add-on /!\ , which allows for importing VRML 2 files.
-     - Import the VRML 2 model into Blender.
-   - **Processing in Blender:**
-     - Refine the model, adjust textures, and prepare it for AR use. Ensure the model's scale and orientation are appropriate.
-   - **Exporting to USDZ and GLB:**
-     - Export the model in both USDZ (for iOS) and GLB (for Android) formats, ensuring cross-platform compatibility.
+Then add the PNG to your handout, poster or slides.
 
-3. **Optimizing Large Models with MeshLab:**
-   - **keeping the color** (thx to @Allister_crow)
-    - Open the VRML 2 model in Meslab
-    - under color Creation and Processing -> transfert color to vertex to face 
-    - under color Creation and Processing -> tranfert color face to vertex 
-    - save the model to *.obj and then go to blender (step2)
+---
 
-   - **Handling Large Structures:**
-     - For complex models resulting in large file sizes, use MeshLab to optimize the model using cleanning tools.
-   - **Decimation and Cleaning:**
-     - Utilize MeshLab's decimation tools to reduce polygon count and make the model more efficient for AR applications.
-   - **Final Export:**
-     - After optimization, re-export the model in VRML to import with blender to then export in USDZ and GLB formats 
+## 5. Requirements and troubleshooting
 
-By following this pipeline, you can produce high-quality, optimized 3D models that enhance the AR experience for users.
+### Requirements
 
-### Load models on github
-   
-   ### Fork the repository
-        Activate the web page 
-        go to setting -> Pages 
-           Under Branch click on main 
-                 then save 
-                 wait a minute and the web site will activate 
-           
-   ### 1- Add on github your 3D models in the IOS directory (.usdz) and in the Android directory (.glb)
-   
-   ### 2- Edit the file: `models.json` 
-    Update `models.json` with the appropriate URLs for your 3D model files.
-    "modelXX": { "ios": "YY.usdz", "android": "YY.glb" }
-    ```json
-    {
-        "model1": { "ios": "a-helix.usdz", "android": "a-helix.glb" },
-        "model2": { "ios": "beta-sheet.usdz", "android": "beta-sheet.glb" },
-        ...
-    }
-    ```
-   ### 3- Generating QR Codes
+| | iOS / iPadOS | Android |
+|---|---|---|
+| Browser | Safari | Chrome |
+| AR | AR Quick Look (built in) | A phone that supports ARCore ("Google Play Services for AR") |
 
-Generate QR codes that link to your hosted `models.json` with the appropriate model query parameter.
- For example:
-- **Alpha Helix**: `https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model1`
-- **Beta Sheet**: `https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model2`
-- **DNA**: `https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model3`
-- **mCherry**: `https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model4`
-- **B-galactosidase**: `https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model5`
-- **Haemoglobin**: `https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model6`
+### Common problems
 
-   You can use a QR code generator Qr-code.py or the standalone version here (https://github.com/JMB-Scripts/Qrcode-easy):
+- **iPad: the AR button doesn't appear.** Safari is probably showing the desktop version of the site. Tap **aA** in the address bar, then **Request Mobile Website**.
+- **Android: AR closes right away.** Check that you are using Chrome and that "Google Play Services for AR" is installed and up to date.
+- **The model takes a long time to load.** The file is probably too large. Reduce the number of polygons (see MeshLab in Method C).
+- **Something else isn't working.** Add `&debug=1` to the end of the URL to show diagnostic information on screen, for example:
+  `https://jmb-scripts.github.io/AR-Structural-Biology/index.html?model=model3&debug=1`
 
-  1. **Edit Qr-code.py**
-        change the URL line 25 with the proper model number
+---
 
-  2. **Then in a terminal type:**
+## Other tools
 
-     `python Qrcode-easy.py`
+- [Mol\*](https://molstar.org/viewer/): web-based molecular viewer with GLB/USDZ export.
+- [MolAR](https://mtzgroup.github.io/molar/): another AR approach for molecules.
 
-  4. **Share the PNG** on your website, in your scientific poster, or presentation etc...
+## Contributing
 
-  ### 4- The index.html will then depending of the mobile OS redirect to the correct model.
-  
-## Thx
-- To @Allister_crow for its walkthrough on the use of AR for structural biology.
-- To chatgpt because HTML is not my friend.
+Contributions are welcome! Open an issue or a pull request.
 
-## Licence
-Do whatever you want with the scripts and keep in mind that it has been code by a stupid biochemist (for that matter me).
+If you use this project in your teaching, take nice AR pictures, or adapted it for your own needs, **please let me know**: your feedback helps me improve the project.
+
+## Changelog
+
+### December 2026: Android fix
+
+AR had stopped working on Android: the model did not load and AR closed immediately.
+
+- Fixed a viewer setting that prevented the model from loading on Android.
+- The viewer library (`model-viewer`) is now pinned to version 4.1.0, so new releases can no longer break the site.
+- Models now load from this GitHub Pages site (`Android/` and `IOS/` folders).
+- On Android, AR now opens in Chrome (WebXR) instead of Google Scene Viewer, which recent versions of the Google app close as soon as it opens.
+- In AR on Android, models now appear at their real size, as on iOS.
+- New diagnostic mode: add `&debug=1` to the URL.
+
+iOS is unchanged.
+
+## Credits
+
+- @Allister_crow, for his walkthrough on using AR in structural biology and the MeshLab color tip.
+- ChatGPT, because HTML is not my friend.
+
+## License
+
+Do whatever you want with the scripts, and keep in mind that they were coded by a biochemist, not a web developer. 🙂
