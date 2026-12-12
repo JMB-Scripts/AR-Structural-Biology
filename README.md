@@ -192,6 +192,17 @@ https://<your-username>.github.io/AR-Structural-Biology/index.html?model=model49
 
 ### Step 4: Generate the QR code
 
+The easiest way is the free web page **[Qrcode-easy](https://jmb-scripts.github.io/Qrcode-easy/)**. It runs in your browser, with nothing to install:
+
+1. Open https://jmb-scripts.github.io/Qrcode-easy/
+2. Open **Shortcut: link to an AR Structural Biology model**, replace the address with your own site (`https://<your-username>.github.io/AR-Structural-Biology/`), and enter the model number (e.g. `49`). The link is filled in for you.
+3. Choose a shape and colors if you like, then click **Download PNG**. Pick **High resolution** for posters.
+
+Then add the PNG to your handout, poster or slides.
+
+<details>
+<summary>Prefer the command line? Use the Python script</summary>
+
 Use the script in the `QR-Code/` folder (requires `pip install qrcode[pil]`):
 
 1. Open `QR-Code/Qr-code-v2.py` and replace `base_url` with your own address.
@@ -201,9 +212,7 @@ Use the script in the `QR-Code/` folder (requires `pip install qrcode[pil]`):
    ```
    (the first argument is the model number, the second is the image name).
 
-You can also use the standalone tool [Qrcode-easy](https://github.com/JMB-Scripts/Qrcode-easy).
-
-Then add the PNG to your handout, poster or slides.
+</details>
 
 ---
 
@@ -228,6 +237,7 @@ Then add the PNG to your handout, poster or slides.
 
 ## Other tools
 
+- [Qrcode-easy](https://jmb-scripts.github.io/Qrcode-easy/): free web page to make styled QR codes for your models.
 - [Mol\*](https://molstar.org/viewer/): web-based molecular viewer with GLB/USDZ export.
 - [MolAR](https://mtzgroup.github.io/molar/): another AR approach for molecules.
 
