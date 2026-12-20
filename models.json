@@ -47,5 +47,6 @@
     "model46": { "ios": "3CGT.usdz", "android": "3CGT.glb" },
     "model47": { "ios": "A-S-3CPA.usdz", "android": "A-S-3CPA.glb" },
     "model48": { "ios": "Capu.usdz", "android": "Capu.glb" },
-    "model49": { "ios": "caf.usdz", "android": "caf.glb" }
+    "model49": { "ios": "caf.usdz", "android": "caf.glb" },
+    "model50": { "ios": "cellulosevsamylose.usdz", "android": "cellulosevsamylose.glb", "name": "cellulosevsamylose" }
 }
