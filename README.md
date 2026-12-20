@@ -169,13 +169,47 @@ The site is hosted for free on GitHub Pages. To publish your own models:
 
 > ⚠️ All the links and QR codes for **your** models must use **your** address, not `jmb-scripts.github.io`.
 
-### Step 2: Add your files
+### Step 2: Add your models
+
+There are two ways to do it: with **AR Manager** (recommended), or by hand.
+
+#### Option A: AR Manager (recommended)
+
+AR Manager is a small interface included in this repository. It runs on your computer and opens in your browser. It copies the files, updates `models.json`, creates the QR code and publishes everything for you.
+
+<img src="Divers/ar-manager.png" alt="AR Manager: list of models, 3D preview and QR code" width="700">
+
+**You need:** Python 3.9 or later, git, and an internet connection (for the 3D preview, the QR codes and publishing). There are no Python packages to install.
+
+1. **Clone your fork** to your computer, with [GitHub Desktop](https://desktop.github.com/) or with:
+   ```
+   git clone https://github.com/<your-username>/AR-Structural-Biology.git
+   ```
+2. **Start AR Manager** from the cloned folder:
+   ```
+   python3 ar_manager.py
+   ```
+   On macOS, you can also double-click `AR-Manager.command`.
+3. If it says that your copy is behind GitHub, click **Get the GitHub version**.
+4. Click **Add a model**, drop your `.glb` and `.usdz` files, and click **Save**. The next free number is filled in, and the QR code is saved in `QR-Code/`.
+5. Check the 3D preview and the size in AR.
+6. Click **Publish…**, check the list of files, and confirm. The site updates in 1 to 2 minutes.
+
+Good to know:
+
+- **Nothing is sent to GitHub until you click Publish.** Git must be allowed to push to your fork from your computer.
+- The links and QR codes use the address of **your** site automatically.
+- If you export your models straight into the `Android/` and `IOS/` folders of the clone (for example with `export_ar.py`), they appear under **Files not yet listed in models.json**: click **Add to list**.
+- You can also rename, replace or delete a model. If you delete one, the QR codes already printed for it stop working.
+- The preview shows the Android file only. Check the iOS file on an iPhone or iPad.
+
+#### Option B: by hand
+
+**1. Add your files.**
 
 Upload your `.usdz` files to `IOS/` and your `.glb` files to `Android/`.
 
-### Step 3: Declare the model in `models.json`
-
-Add a line with a new model number:
+**2. Declare the model in `models.json`.** Add a line with a new model number:
 
 ```json
 {
@@ -185,14 +219,14 @@ Add a line with a new model number:
 }
 ```
 
+You can also add an optional `"name"` (e.g. `"name": "My model"`): AR Manager displays it in its list, and the viewer ignores it.
+
 Your model is now available at:
 ```
 https://<your-username>.github.io/AR-Structural-Biology/index.html?model=model49
 ```
 
-### Step 4: Generate the QR code
-
-The easiest way is the free web page **[Qrcode-easy](https://jmb-scripts.github.io/Qrcode-easy/)**. It runs in your browser, with nothing to install:
+**3. Generate the QR code.** The easiest way is the free web page **[Qrcode-easy](https://jmb-scripts.github.io/Qrcode-easy/)**. It runs in your browser, with nothing to install:
 
 1. Open https://jmb-scripts.github.io/Qrcode-easy/
 2. Open **Shortcut: link to an AR Structural Biology model**, replace the address with your own site (`https://<your-username>.github.io/AR-Structural-Biology/`), and enter the model number (e.g. `49`). The link is filled in for you.
@@ -237,6 +271,7 @@ Use the script in the `QR-Code/` folder (requires `pip install qrcode[pil]`):
 
 ## Other tools
 
+- [AR Manager](#4-host-your-own-models): included in this repository, to manage and publish your models.
 - [Qrcode-easy](https://jmb-scripts.github.io/Qrcode-easy/): free web page to make styled QR codes for your models.
 - [Mol\*](https://molstar.org/viewer/): web-based molecular viewer with GLB/USDZ export.
 - [MolAR](https://mtzgroup.github.io/molar/): another AR approach for molecules.
@@ -248,6 +283,10 @@ Contributions are welcome! Open an issue or a pull request.
 If you use this project in your teaching, take nice AR pictures, or adapted it for your own needs, **please let me know**: your feedback helps me improve the project.
 
 ## Changelog
+
+### December 2026: AR Manager
+
+- New tool: `ar_manager.py`, a local interface to add, preview, edit, delete and publish models, with QR codes. See [section 4](#4-host-your-own-models).
 
 ### December 2026: Android fix
 
